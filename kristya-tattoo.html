@@ -1,0 +1,1679 @@
+<!DOCTYPE html>
+<html lang="uk" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>kristya.tatushechka — Тату та Пірсинг у Чернівцях | ТЦ «Проспект»</title>
+  <meta name="description" content="Студія татуювання та пірсингу kristya.tatushechka у Чернівцях. Індивідуальні ескізи, cover-up, безпечний пірсинг з титану. ТЦ «Проспект», 3-й поверх, студія 343." />
+  <meta name="theme-color" content="#09090B" />
+
+  <!-- Google Fonts: Syne (Latin display), Montserrat (Cyrillic display), Inter (Body), Pinyon Script (Logo script) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Montserrat:wght@600;700;800;900&family=Pinyon+Script&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS v3 via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#09090B',
+            graphite: '#18181B',
+            ash: '#27272A',
+            ivory: '#FAFAFA',
+            silver: '#A1A1AA',
+            crimson: '#DC2626',
+            roseaccent: '#E11D48',
+          },
+          fontFamily: {
+            display: ['Syne', 'Montserrat', 'sans-serif'],
+            heading: ['Montserrat', 'sans-serif'],
+            sans: ['Inter', 'sans-serif'],
+            script: ['"Pinyon Script"', 'cursive'],
+          },
+          boxShadow: {
+            'crimson-glow': '0 0 30px -5px rgba(225, 29, 72, 0.35)',
+            'card-hover': '0 20px 50px -15px rgba(0, 0, 0, 0.8), 0 0 25px -10px rgba(220, 38, 38, 0.25)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      color-scheme: dark;
+    }
+
+    body {
+      background-color: #09090B;
+      color: #FAFAFA;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Subtle analog film grain overlay */
+    .noise-overlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 40;
+      opacity: 0.035;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    }
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #09090B;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #27272A;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #E11D48;
+    }
+
+    /* Glass header */
+    .header-scrolled {
+      background-color: rgba(9, 9, 11, 0.88);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    /* Masonry columns for portfolio */
+    .masonry-grid {
+      column-count: 1;
+      column-gap: 1.25rem;
+    }
+    @media (min-width: 640px) {
+      .masonry-grid {
+        column-count: 2;
+      }
+    }
+    @media (min-width: 1024px) {
+      .masonry-grid {
+        column-count: 3;
+        column-gap: 1.5rem;
+      }
+    }
+    .masonry-item {
+      break-inside: avoid;
+      margin-bottom: 1.25rem;
+    }
+    @media (min-width: 1024px) {
+      .masonry-item {
+        margin-bottom: 1.5rem;
+      }
+    }
+
+    /* Subtle reveal animation */
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(18px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .animate-fade-up {
+      animation: fadeUp 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* Marquee ticker */
+    @keyframes ticker {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .animate-ticker {
+      display: flex;
+      width: max-content;
+      animation: ticker 28s linear infinite;
+    }
+    .animate-ticker:hover {
+      animation-play-state: paused;
+    }
+
+    /* Portfolio filter transition */
+    .portfolio-card {
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease, border-color 0.3s ease, box-shadow 0.35s ease;
+    }
+    .portfolio-card.is-hidden {
+      display: none;
+    }
+
+    /* Dark map grid pulse */
+    @keyframes pulseRing {
+      0% { transform: scale(0.8); opacity: 0.85; }
+      70% { transform: scale(2.2); opacity: 0; }
+      100% { transform: scale(2.2); opacity: 0; }
+    }
+    .map-pulse {
+      animation: pulseRing 2.4s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+    }
+  </style>
+</head>
+<body class="bg-obsidian text-ivory antialiased selection:bg-roseaccent selection:text-white">
+  <!-- Film grain overlay -->
+  <div class="noise-overlay" aria-hidden="true"></div>
+
+  <!-- ================= HEADER ================= -->
+  <header id="site-header" class="fixed top-0 inset-x-0 z-50 transition-all duration-300 border-b border-transparent">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+      <!-- Logo -->
+      <a href="#hero" class="group flex items-baseline gap-1.5 shrink-0 focus:outline-none">
+        <span class="font-script text-3xl sm:text-4xl text-ivory group-hover:text-roseaccent transition-colors leading-none">
+          kristya
+        </span>
+        <span class="font-heading text-xs sm:text-sm font-bold tracking-[0.18em] uppercase text-silver group-hover:text-ivory transition-colors">
+          .tatushechka
+        </span>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden lg:flex items-center gap-8 text-sm font-medium text-silver" aria-label="Головна навігація">
+        <a href="#services" class="hover:text-ivory transition-colors relative py-1 after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[1px] after:bg-roseaccent hover:after:w-full after:transition-all">
+          Послуги
+        </a>
+        <a href="#portfolio" class="hover:text-ivory transition-colors relative py-1 after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[1px] after:bg-roseaccent hover:after:w-full after:transition-all">
+          Портфоліо
+        </a>
+        <a href="#safety" class="hover:text-ivory transition-colors relative py-1 after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[1px] after:bg-roseaccent hover:after:w-full after:transition-all">
+          Стерильність та етапи
+        </a>
+        <a href="#contacts" class="hover:text-ivory transition-colors relative py-1 after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[1px] after:bg-roseaccent hover:after:w-full after:transition-all">
+          Контакти
+        </a>
+      </nav>
+
+      <!-- Header Actions -->
+      <div class="flex items-center gap-3">
+        <a
+          href="https://www.instagram.com/kristya.tatushechka"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Instagram @kristya.tatushechka"
+          class="w-10 h-10 rounded-full border border-white/15 bg-graphite/80 flex items-center justify-center text-silver hover:text-ivory hover:border-roseaccent hover:shadow-crimson-glow transition-all"
+        >
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+          </svg>
+        </a>
+
+        <button
+          type="button"
+          data-open-booking="Консультація"
+          class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-ivory text-obsidian font-heading font-bold text-xs uppercase tracking-wider hover:bg-roseaccent hover:text-white hover:shadow-crimson-glow transition-all duration-300"
+        >
+          <span>Записатися на сеанс</span>
+          <span class="w-1.5 h-1.5 rounded-full bg-crimson"></span>
+        </button>
+
+        <!-- Mobile Menu Toggle -->
+        <button
+          id="mobile-menu-btn"
+          type="button"
+          aria-label="Відкрити меню"
+          aria-expanded="false"
+          class="lg:hidden w-10 h-10 rounded-full border border-white/15 bg-graphite/80 flex items-center justify-center text-ivory hover:border-roseaccent transition-colors"
+        >
+          <svg id="menu-icon-open" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h10" />
+          </svg>
+          <svg id="menu-icon-close" class="w-5 h-5 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div
+      id="mobile-menu"
+      class="lg:hidden hidden bg-obsidian/95 backdrop-blur-xl border-b border-white/10 px-4 pt-2 pb-6"
+    >
+      <nav class="flex flex-col space-y-1 text-base font-medium" aria-label="Мобільна навігація">
+        <a href="#services" class="mobile-nav-link px-3 py-3 rounded-xl text-silver hover:text-ivory hover:bg-graphite transition-colors">Послуги</a>
+        <a href="#portfolio" class="mobile-nav-link px-3 py-3 rounded-xl text-silver hover:text-ivory hover:bg-graphite transition-colors">Портфоліо</a>
+        <a href="#safety" class="mobile-nav-link px-3 py-3 rounded-xl text-silver hover:text-ivory hover:bg-graphite transition-colors">Стерильність та етапи</a>
+        <a href="#contacts" class="mobile-nav-link px-3 py-3 rounded-xl text-silver hover:text-ivory hover:bg-graphite transition-colors">Контакти</a>
+      </nav>
+      <div class="mt-4 pt-4 border-t border-white/10 flex flex-col gap-3">
+        <button
+          type="button"
+          data-open-booking="Консультація"
+          class="w-full py-3.5 rounded-full bg-roseaccent text-white font-heading font-bold text-xs uppercase tracking-wider shadow-crimson-glow"
+        >
+          Записатися на сеанс
+        </button>
+        <div class="flex items-center justify-between text-xs text-silver px-1">
+          <a href="tel:+380506856190" class="hover:text-ivory">+38 (050) 685 61 90</a>
+          <a href="tel:+380680867720" class="hover:text-ivory">+38 (068) 086 77 20</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ================= HERO SECTION ================= -->
+    <section id="hero" class="relative min-h-screen flex items-center pt-24 pb-16 overflow-hidden">
+      <!-- Ambient background glow -->
+      <div class="absolute inset-0 pointer-events-none" aria-hidden="true">
+        <div class="absolute top-1/4 -left-32 w-[480px] h-[480px] rounded-full bg-crimson/10 blur-[140px]"></div>
+        <div class="absolute bottom-0 right-0 w-[560px] h-[560px] rounded-full bg-roseaccent/10 blur-[160px]"></div>
+        <div class="absolute inset-0 bg-[radial-gradient(circle_at_70%_40%,rgba(255,255,255,0.04)_0%,transparent_55%)]"></div>
+      </div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full relative z-10">
+        <div class="grid lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+          <!-- Hero Left Typography -->
+          <div class="lg:col-span-7 space-y-7">
+            <div class="inline-flex items-center gap-3 px-3.5 py-1.5 rounded-full border border-white/10 bg-graphite/70 backdrop-blur-sm">
+              <span class="w-2 h-2 rounded-full bg-roseaccent animate-pulse"></span>
+              <span class="text-xs uppercase tracking-[0.2em] text-silver font-medium">
+                Чернівці • ТЦ «Проспект», студія 343
+              </span>
+            </div>
+
+            <div class="space-y-2">
+              <p class="font-script text-3xl sm:text-4xl text-roseaccent/90 pl-1">
+                Dark Luxury Art Studio
+              </p>
+              <h1 class="font-display font-extrabold tracking-tight leading-[0.94] text-4xl sm:text-6xl xl:text-7xl uppercase text-ivory">
+                TATTOO <span class="text-roseaccent">&amp;</span><br />
+                PIERCING
+                <span class="block font-heading font-black text-2xl sm:text-4xl xl:text-[2.65rem] tracking-tight text-silver mt-3 normal-case">
+                  в Чернівцях
+                </span>
+              </h1>
+            </div>
+
+            <p class="text-base sm:text-lg text-silver max-w-xl leading-relaxed">
+              Авторські індивідуальні ескізи, делікатний та безпечний пірсинг з імплантаційного титану й комфортна приватна атмосфера в самому серці міста. Мистецтво, що залишається з тобою назавжди.
+            </p>
+
+            <!-- Hero CTAs -->
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 pt-2">
+              <button
+                type="button"
+                data-open-booking="Консультація"
+                class="group inline-flex items-center justify-center gap-3 px-7 py-4 rounded-full bg-gradient-to-r from-crimson to-roseaccent text-white font-heading font-bold text-xs sm:text-sm uppercase tracking-wider shadow-crimson-glow hover:scale-[1.02] transition-all duration-300"
+              >
+                <span>Записатися на консультацію</span>
+                <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                </svg>
+              </button>
+
+              <a
+                href="https://www.instagram.com/kristya.tatushechka"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center justify-center gap-3 px-7 py-4 rounded-full border border-white/20 bg-graphite/60 hover:bg-graphite hover:border-ivory/50 text-ivory font-heading font-semibold text-xs sm:text-sm uppercase tracking-wider transition-all duration-300"
+              >
+                <svg class="w-4 h-4 text-roseaccent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                  <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                </svg>
+                <span>Дивитись роботи в Instagram</span>
+              </a>
+            </div>
+
+            <!-- Micro trust metrics -->
+            <div class="grid grid-cols-3 gap-4 pt-6 border-t border-white/10 max-w-lg">
+              <div>
+                <div class="font-display font-bold text-xl sm:text-2xl text-ivory">100%</div>
+                <div class="text-xs text-silver mt-0.5">Стерильність та автоклав</div>
+              </div>
+              <div>
+                <div class="font-display font-bold text-xl sm:text-2xl text-ivory">Титан</div>
+                <div class="text-xs text-silver mt-0.5">Гіпоалергенні прикраси</div>
+              </div>
+              <div>
+                <div class="font-display font-bold text-xl sm:text-2xl text-ivory">343</div>
+                <div class="text-xs text-silver mt-0.5">Студія у ТЦ «Проспект»</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Hero Right Visual: B&W Classical Medusa / Sculptural Dark-Art Poster -->
+          <div class="lg:col-span-5 relative flex justify-center lg:justify-end">
+            <div class="relative w-full max-w-md aspect-[3/4] rounded-[2rem] border border-white/15 bg-graphite overflow-hidden shadow-2xl group">
+              <!-- Poster frame border -->
+              <div class="absolute inset-3 rounded-[1.4rem] border border-white/10 pointer-events-none z-20"></div>
+
+              <!-- Crimson halo behind statue -->
+              <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-64 rounded-full bg-roseaccent/25 blur-3xl group-hover:bg-crimson/35 transition-colors duration-700"></div>
+
+              <!-- Bespoke Sculptural Medusa / Classical Bust SVG Composition -->
+              <svg viewBox="0 0 420 560" class="w-full h-full object-cover relative z-10" role="img" aria-label="Чорно-біла скульптурна естетика студії kristya.tatushechka">
+                <defs>
+                  <linearGradient id="marbleLight" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#FAFAFA" />
+                    <stop offset="45%" stop-color="#A1A1AA" />
+                    <stop offset="100%" stop-color="#18181B" />
+                  </linearGradient>
+                  <linearGradient id="marbleShadow" x1="15%" y1="0%" x2="85%" y2="100%">
+                    <stop offset="0%" stop-color="#E4E4E7" />
+                    <stop offset="55%" stop-color="#52525B" />
+                    <stop offset="100%" stop-color="#09090B" />
+                  </linearGradient>
+                  <radialGradient id="vignette" cx="50%" cy="46%" r="60%">
+                    <stop offset="0%" stop-color="#18181B" stop-opacity="0" />
+                    <stop offset="100%" stop-color="#09090B" stop-opacity="0.95" />
+                  </radialGradient>
+                  <filter id="glowRed" x="-30%" y="-30%" width="160%" height="160%">
+                    <feGaussianBlur stdDeviation="5" result="blur" />
+                    <feComposite in="SourceGraphic" in2="blur" operator="over" />
+                  </filter>
+                </defs>
+
+                <!-- Deep textured canvas -->
+                <rect width="420" height="560" fill="#0D0D10" />
+
+                <!-- Classical arched frame & sacred geometry -->
+                <path d="M 55 520 L 55 210 A 155 155 0 0 1 365 210 L 365 520" fill="none" stroke="#27272A" stroke-width="1.5" />
+                <circle cx="210" cy="220" r="145" fill="none" stroke="#FAFAFA" stroke-opacity="0.08" stroke-dasharray="3 6" />
+                <circle cx="210" cy="220" r="115" fill="none" stroke="#E11D48" stroke-opacity="0.35" stroke-width="1" />
+
+                <!-- Serpentine Medusa Crown Silhouettes -->
+                <g stroke="#D4D4D8" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.85">
+                  <path d="M 145 190 C 100 155, 85 110, 125 85 C 145 72, 165 95, 148 112" />
+                  <path d="M 170 155 C 155 100, 175 60, 210 55 C 245 60, 265 100, 250 155" />
+                  <path d="M 275 190 C 320 155, 335 110, 295 85 C 275 72, 255 95, 272 112" />
+                  <path d="M 135 235 C 85 225, 65 180, 95 155" />
+                  <path d="M 285 235 C 335 225, 355 180, 325 155" />
+                  <path d="M 155 170 C 120 130, 140 80, 175 95" stroke="#71717A" />
+                  <path d="M 265 170 C 300 130, 280 80, 245 95" stroke="#71717A" />
+                </g>
+
+                <!-- Serpent heads & crimson micro accents -->
+                <g fill="#E11D48" filter="url(#glowRed)">
+                  <circle cx="148" cy="112" r="2.5" />
+                  <circle cx="272" cy="112" r="2.5" />
+                  <circle cx="95" cy="155" r="2" />
+                  <circle cx="325" cy="155" r="2" />
+                  <circle cx="210" cy="55" r="2.5" />
+                </g>
+
+                <!-- Classical Marble Bust Shoulders & Neck -->
+                <path d="M 108 495 C 115 415, 145 385, 178 372 L 182 325 L 238 325 L 242 372 C 275 385, 305 415, 312 495 Z" fill="url(#marbleShadow)" />
+                <!-- Drapery folds -->
+                <path d="M 125 495 C 145 435, 180 410, 210 422 C 240 410, 275 435, 295 495" fill="none" stroke="#09090B" stroke-width="3" opacity="0.6" />
+                <path d="M 150 495 C 170 450, 200 440, 210 465 C 220 440, 250 450, 270 495" fill="none" stroke="#FAFAFA" stroke-width="1" stroke-opacity="0.25" />
+
+                <!-- Sculptural Head / Chiaroscuro Face -->
+                <path d="M 152 215 C 152 165, 178 140, 210 140 C 242 140, 268 165, 268 215 C 268 268, 246 328, 210 335 C 174 328, 152 268, 152 215 Z" fill="url(#marbleLight)" />
+
+                <!-- Deep chiaroscuro right-half face shadow -->
+                <path d="M 210 140 C 242 140, 268 165, 268 215 C 268 268, 246 328, 210 335 C 218 295, 215 245, 210 210 C 206 180, 207 155, 210 140 Z" fill="#09090B" fill-opacity="0.72" />
+
+                <!-- Brow, Nose bridge, Eyes & Lips (Antique Statue Sculpture) -->
+                <path d="M 170 218 Q 186 210 202 218" fill="none" stroke="#18181B" stroke-width="2.5" />
+                <path d="M 218 218 Q 234 210 250 218" fill="none" stroke="#27272A" stroke-width="2.5" />
+                <!-- Blank marble eyes -->
+                <ellipse cx="186" cy="227" rx="10" ry="4.5" fill="#18181B" fill-opacity="0.35" stroke="#18181B" stroke-width="1.2" />
+                <ellipse cx="234" cy="227" rx="10" ry="4.5" fill="#09090B" fill-opacity="0.6" stroke="#3F3F46" stroke-width="1.2" />
+                <!-- Nose ridge -->
+                <path d="M 210 212 L 204 256 L 213 261" fill="none" stroke="#18181B" stroke-width="2" stroke-linecap="round" />
+                <!-- Sculpted lips -->
+                <path d="M 193 283 Q 210 278 227 283 Q 210 293 193 283 Z" fill="#27272A" fill-opacity="0.75" />
+
+                <!-- Fine-line tattoo & piercing accents on statue -->
+                <!-- Septum ring & ear curation nod -->
+                <circle cx="210" cy="266" r="5" fill="none" stroke="#FAFAFA" stroke-width="1.6" />
+                <circle cx="210" cy="271" r="1.5" fill="#E11D48" />
+                <!-- Fine-line gothic ornament on collar -->
+                <path d="M 210 365 L 210 410 M 196 382 L 224 382" stroke="#E11D48" stroke-width="1.4" stroke-opacity="0.8" />
+                <circle cx="210" cy="382" r="6" fill="none" stroke="#FAFAFA" stroke-opacity="0.5" stroke-width="1" />
+
+                <!-- Vignette -->
+                <rect width="420" height="560" fill="url(#vignette)" />
+
+                <!-- Bottom editorial poster stamp -->
+                <text x="210" y="518" text-anchor="middle" fill="#FAFAFA" font-family="Syne, Montserrat, sans-serif" font-size="11" letter-spacing="5" font-weight="700" opacity="0.85">
+                  KRISTYA.TATUSHECHKA
+                </text>
+                <text x="210" y="537" text-anchor="middle" fill="#A1A1AA" font-family="Inter, sans-serif" font-size="9" letter-spacing="3.5">
+                  STUDIO 343 • CHERNIVTSI
+                </text>
+              </svg>
+
+              <!-- Floating glass badge -->
+              <div class="absolute top-6 right-6 z-20 px-3.5 py-2 rounded-2xl bg-obsidian/80 backdrop-blur-md border border-white/15 text-right">
+                <div class="text-[10px] uppercase tracking-[0.2em] text-silver">Локація</div>
+                <div class="text-xs font-semibold text-ivory">ТЦ «Проспект» • 3 пов.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= MARQUEE DIVIDER ================= -->
+    <div class="border-y border-white/10 bg-graphite/40 py-3.5 overflow-hidden select-none" aria-hidden="true">
+      <div class="animate-ticker font-display font-bold text-xs sm:text-sm uppercase tracking-[0.28em] text-silver/80 flex items-center gap-8">
+        <span>INDIVIDUAL SKETCHES</span>
+        <span class="text-roseaccent">✦</span>
+        <span>SAFE TITANIUM PIERCING</span>
+        <span class="text-roseaccent">✦</span>
+        <span>100% STERILITY</span>
+        <span class="text-roseaccent">✦</span>
+        <span>COVER-UP &amp; CORRECTION</span>
+        <span class="text-roseaccent">✦</span>
+        <span>CHERNIVTSI • STUDIO 343</span>
+        <span class="text-roseaccent">✦</span>
+        <span>INDIVIDUAL SKETCHES</span>
+        <span class="text-roseaccent">✦</span>
+        <span>SAFE TITANIUM PIERCING</span>
+        <span class="text-roseaccent">✦</span>
+        <span>100% STERILITY</span>
+        <span class="text-roseaccent">✦</span>
+        <span>COVER-UP &amp; CORRECTION</span>
+        <span class="text-roseaccent">✦</span>
+        <span>CHERNIVTSI • STUDIO 343</span>
+        <span class="text-roseaccent">✦</span>
+      </div>
+    </div>
+
+    <!-- ================= SERVICES SECTION ================= -->
+    <section id="services" class="py-20 sm:py-28 relative">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Section Header -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
+          <div>
+            <span class="text-xs uppercase tracking-[0.25em] text-roseaccent font-semibold">Напрямки роботи</span>
+            <h2 class="font-heading font-black text-3xl sm:text-5xl text-ivory mt-2 tracking-tight">
+              Послуги студії
+            </h2>
+          </div>
+          <p class="text-silver max-w-md text-sm sm:text-base leading-relaxed">
+            Кожен сеанс — це увага до анатомії, чистоти ліній та твого комфорту. Працюю за попереднім записом.
+          </p>
+        </div>
+
+        <!-- 2 Large Accent Cards -->
+        <div class="grid md:grid-cols-2 gap-6 lg:gap-8">
+          <!-- Card 1: Tattoo -->
+          <article class="group relative rounded-3xl bg-graphite border border-white/10 p-8 sm:p-10 flex flex-col justify-between overflow-hidden hover:border-roseaccent/50 hover:shadow-card-hover transition-all duration-500">
+            <!-- Subtle decorative number -->
+            <span class="absolute top-6 right-8 font-display font-extrabold text-7xl text-white/[0.03] group-hover:text-roseaccent/[0.08] transition-colors select-none">
+              01
+            </span>
+
+            <div>
+              <div class="w-12 h-12 rounded-2xl bg-obsidian border border-white/10 flex items-center justify-center text-roseaccent mb-7 group-hover:scale-110 transition-transform">
+                <!-- Tattoo machine / needle nib icon -->
+                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 19l7-7 3 3-7 7-3-3z"></path>
+                  <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"></path>
+                  <path d="M2 2l7.586 7.586"></path>
+                  <circle cx="11" cy="11" r="2"></circle>
+                </svg>
+              </div>
+
+              <div class="flex items-baseline gap-3 mb-4">
+                <h3 class="font-heading font-extrabold text-2xl sm:text-3xl text-ivory">Татуювання</h3>
+                <span class="font-display text-xs uppercase tracking-widest text-silver">Tattoo Art</span>
+              </div>
+
+              <p class="text-silver text-sm sm:text-base leading-relaxed mb-7">
+                Створення унікальних робіт під твій характер та анатомію тіла — від витончених тонких ліній до насиченої контрастної графіки.
+              </p>
+
+              <ul class="space-y-3 text-sm text-ivory/90 mb-9">
+                <li class="flex items-start gap-3">
+                  <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-roseaccent shrink-0"></span>
+                  <span>Розробка індивідуального ескізу за твоєю ідеєю</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-roseaccent shrink-0"></span>
+                  <span>Перекриття старих та невдалих тату (<span class="text-silver">cover-up</span>)</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-roseaccent shrink-0"></span>
+                  <span>Корекція та оновлення наявних робіт</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-roseaccent shrink-0"></span>
+                  <span>Стилі: <strong class="font-semibold text-ivory">графіка, мінімалізм, реалізм, олдскул</strong></span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="pt-6 border-t border-white/10 flex items-center justify-between gap-4">
+              <button
+                type="button"
+                data-open-booking="Тату"
+                class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-full bg-obsidian border border-white/20 text-ivory font-heading font-bold text-xs uppercase tracking-wider hover:bg-roseaccent hover:border-roseaccent hover:shadow-crimson-glow transition-all duration-300"
+              >
+                <span>Дізнатися вартість</span>
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                </svg>
+              </button>
+              <span class="hidden sm:inline text-xs text-silver">Розрахунок за розміром та складністю</span>
+            </div>
+          </article>
+
+          <!-- Card 2: Piercing -->
+          <article class="group relative rounded-3xl bg-graphite border border-white/10 p-8 sm:p-10 flex flex-col justify-between overflow-hidden hover:border-roseaccent/50 hover:shadow-card-hover transition-all duration-500">
+            <span class="absolute top-6 right-8 font-display font-extrabold text-7xl text-white/[0.03] group-hover:text-roseaccent/[0.08] transition-colors select-none">
+              02
+            </span>
+
+            <div>
+              <div class="w-12 h-12 rounded-2xl bg-obsidian border border-white/10 flex items-center justify-center text-roseaccent mb-7 group-hover:scale-110 transition-transform">
+                <!-- Piercing ring / sparkle icon -->
+                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="13" r="7"></circle>
+                  <path d="M12 3v3"></path>
+                  <path d="M9.5 4.5L12 6l2.5-1.5"></path>
+                  <circle cx="12" cy="6" r="1.2" fill="currentColor"></circle>
+                </svg>
+              </div>
+
+              <div class="flex items-baseline gap-3 mb-4">
+                <h3 class="font-heading font-extrabold text-2xl sm:text-3xl text-ivory">Пірсинг</h3>
+                <span class="font-display text-xs uppercase tracking-widest text-silver">Body Piercing</span>
+              </div>
+
+              <p class="text-silver text-sm sm:text-base leading-relaxed mb-7">
+                Швидка та делікатна процедура з використанням одноразових голок-катетерів та біосумісних прикрас преміум-якості.
+              </p>
+
+              <ul class="space-y-3 text-sm text-ivory/90 mb-9">
+                <li class="flex items-start gap-3">
+                  <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-roseaccent shrink-0"></span>
+                  <span>Проколи будь-якої складності: вуха, ніс, губи, брови, пупок тощо</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-roseaccent shrink-0"></span>
+                  <span>Підбір якісних гіпоалергенних <strong class="font-semibold text-ivory">титанових прикрас</strong></span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-roseaccent shrink-0"></span>
+                  <span>Підбір естетичних комбінацій прикрас (ear curation)</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-roseaccent shrink-0"></span>
+                  <span>Повний супровід та консультації до повного загоєння</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="pt-6 border-t border-white/10 flex items-center justify-between gap-4">
+              <button
+                type="button"
+                data-open-booking="Пірсинг"
+                class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-full bg-obsidian border border-white/20 text-ivory font-heading font-bold text-xs uppercase tracking-wider hover:bg-roseaccent hover:border-roseaccent hover:shadow-crimson-glow transition-all duration-300"
+              >
+                <span>Дізнатися вартість</span>
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                </svg>
+              </button>
+              <span class="hidden sm:inline text-xs text-silver">Прикраси в наявності в студії</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PORTFOLIO SECTION ================= -->
+    <section id="portfolio" class="py-20 sm:py-28 bg-graphite/25 border-y border-white/5">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Header & Filters -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+          <div>
+            <span class="text-xs uppercase tracking-[0.25em] text-roseaccent font-semibold">Вибрані роботи</span>
+            <h2 class="font-heading font-black text-3xl sm:text-5xl text-ivory mt-2 tracking-tight">
+              Портфоліо
+            </h2>
+          </div>
+
+          <!-- Filter Buttons -->
+          <div class="inline-flex flex-wrap gap-2 p-1.5 rounded-full bg-graphite border border-white/10 self-start md:self-auto" role="tablist" aria-label="Фільтр портфоліо">
+            <button
+              type="button"
+              data-filter="all"
+              class="filter-btn px-5 py-2 rounded-full text-xs sm:text-sm font-heading font-bold uppercase tracking-wider bg-ivory text-obsidian transition-all"
+            >
+              Всі роботи
+            </button>
+            <button
+              type="button"
+              data-filter="tattoo"
+              class="filter-btn px-5 py-2 rounded-full text-xs sm:text-sm font-heading font-bold uppercase tracking-wider text-silver hover:text-ivory transition-all"
+            >
+              Тату
+            </button>
+            <button
+              type="button"
+              data-filter="piercing"
+              class="filter-btn px-5 py-2 rounded-full text-xs sm:text-sm font-heading font-bold uppercase tracking-wider text-silver hover:text-ivory transition-all"
+            >
+              Пірсинг
+            </button>
+          </div>
+        </div>
+
+        <!-- Masonry Grid (8 Monochrome High-Contrast Works) -->
+        <div id="portfolio-grid" class="masonry-grid">
+          <!-- Work 1: Tattoo (Tall) -->
+          <figure class="masonry-item portfolio-card group relative rounded-2xl overflow-hidden bg-graphite border border-white/10 hover:border-roseaccent/60 cursor-pointer" data-category="tattoo" data-title="Графіка / Античний сюжет" data-style="Blackwork &amp; Fine Line">
+            <div class="aspect-[3/4] relative overflow-hidden bg-obsidian">
+              <svg viewBox="0 0 360 480" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" role="img" aria-label="Тату в стилі графіка — античний сюжет">
+                <rect width="360" height="480" fill="#111114" />
+                <circle cx="180" cy="210" r="120" fill="none" stroke="#FAFAFA" stroke-opacity="0.12" stroke-dasharray="4 6" />
+                <path d="M180 65 L180 390" stroke="#E11D48" stroke-opacity="0.45" stroke-width="1" />
+                <path d="M120 190 C120 130 240 130 240 190 C240 250 210 300 180 315 C150 300 120 250 120 190 Z" fill="#1C1C22" stroke="#FAFAFA" stroke-width="1.5" />
+                <path d="M180 140 C215 140 240 165 240 190 C240 245 212 296 180 315 Z" fill="#09090B" fill-opacity="0.7" />
+                <path d="M145 190 Q162 182 175 192 M185 192 Q198 182 215 190" stroke="#FAFAFA" stroke-width="1.5" fill="none" />
+                <path d="M110 270 C140 250 220 250 250 270" stroke="#71717A" stroke-width="1.2" fill="none" />
+                <path d="M180 330 L165 360 L180 385 L195 360 Z" fill="none" stroke="#FAFAFA" stroke-width="1.3" />
+                <circle cx="180" cy="360" r="3" fill="#E11D48" />
+              </svg>
+              <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/20 to-transparent opacity-80 group-hover:opacity-95 transition-opacity"></div>
+              <figcaption class="absolute bottom-0 inset-x-0 p-5 flex items-end justify-between gap-2">
+                <div>
+                  <span class="inline-block text-[10px] uppercase tracking-[0.2em] text-roseaccent font-semibold mb-1">Тату • Графіка</span>
+                  <h3 class="font-heading font-bold text-base text-ivory">Антична класика</h3>
+                </div>
+                <span class="w-8 h-8 rounded-full border border-white/20 flex items-center justify-center text-ivory/80 group-hover:bg-roseaccent group-hover:border-roseaccent transition-colors text-xs">+</span>
+              </figcaption>
+            </div>
+          </figure>
+
+          <!-- Work 2: Piercing (Square) -->
+          <figure class="masonry-item portfolio-card group relative rounded-2xl overflow-hidden bg-graphite border border-white/10 hover:border-roseaccent/60 cursor-pointer" data-category="piercing" data-title="Хелікс та Конч (Ear Curation)" data-style="Титан ASTM F-136">
+            <div class="aspect-square relative overflow-hidden bg-obsidian">
+              <svg viewBox="0 0 360 360" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" role="img" aria-label="Пірсинг вуха хелікс та конч з титану">
+                <rect width="360" height="360" fill="#101013" />
+                <circle cx="180" cy="180" r="130" fill="#18181B" fill-opacity="0.6" />
+                <!-- Stylized ear silhouette -->
+                <path d="M150 95 C205 65 265 105 255 170 C248 215 225 225 215 255 C208 278 182 292 162 276 C148 264 152 240 162 225" fill="none" stroke="#E4E4E7" stroke-width="2.2" stroke-linecap="round" />
+                <path d="M168 128 C195 112 225 135 215 175 C208 198 185 205 180 225" fill="none" stroke="#71717A" stroke-width="1.6" stroke-linecap="round" />
+                <!-- Titanium jewelry -->
+                <circle cx="242" cy="122" r="5" fill="#FAFAFA" />
+                <circle cx="253" cy="148" r="14" fill="none" stroke="#FAFAFA" stroke-width="2.5" />
+                <circle cx="204" cy="184" r="6" fill="#E11D48" />
+                <circle cx="176" cy="264" r="10" fill="none" stroke="#FAFAFA" stroke-width="2.2" />
+              </svg>
+              <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/15 to-transparent opacity-80"></div>
+              <figcaption class="absolute bottom-0 inset-x-0 p-5 flex items-end justify-between gap-2">
+                <div>
+                  <span class="inline-block text-[10px] uppercase tracking-[0.2em] text-roseaccent font-semibold mb-1">Пірсинг • Титан</span>
+                  <h3 class="font-heading font-bold text-base text-ivory">Хелікс &amp; Конч комбінація</h3>
+                </div>
+                <span class="w-8 h-8 rounded-full border border-white/20 flex items-center justify-center text-ivory/80 group-hover:bg-roseaccent group-hover:border-roseaccent transition-colors text-xs">+</span>
+              </figcaption>
+            </div>
+          </figure>
+
+          <!-- Work 3: Tattoo (Medium Portrait) -->
+          <figure class="masonry-item portfolio-card group relative rounded-2xl overflow-hidden bg-graphite border border-white/10 hover:border-roseaccent/60 cursor-pointer" data-category="tattoo" data-title="Мінімалізм та ботаніка" data-style="Fine Line">
+            <div class="aspect-[4/5] relative overflow-hidden bg-obsidian">
+              <svg viewBox="0 0 360 450" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" role="img" aria-label="Мінімалістичне ботанічне тату тонкими лініями">
+                <rect width="360" height="450" fill="#121215" />
+                <path d="M180 390 C180 310 175 210 185 80" stroke="#FAFAFA" stroke-width="1.6" fill="none" />
+                <path d="M181 300 C135 280 115 245 125 220 C150 230 172 260 181 300 Z" fill="none" stroke="#E4E4E7" stroke-width="1.4" />
+                <path d="M182 245 C225 225 245 190 235 165 C210 175 190 205 182 245 Z" fill="#1F1F26" stroke="#E4E4E7" stroke-width="1.4" />
+                <path d="M183 185 C140 165 130 135 142 115 C165 125 178 152 183 185 Z" fill="none" stroke="#E4E4E7" stroke-width="1.4" />
+                <circle cx="185" cy="76" r="14" fill="none" stroke="#E11D48" stroke-width="1.4" />
+                <circle cx="185" cy="76" r="4" fill="#FAFAFA" />
+                <line x1="80" y1="225" x2="280" y2="225" stroke="#FAFAFA" stroke-opacity="0.1" stroke-dasharray="2 5" />
+              </svg>
+              <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/20 to-transparent opacity-80"></div>
+              <figcaption class="absolute bottom-0 inset-x-0 p-5 flex items-end justify-between gap-2">
+                <div>
+                  <span class="inline-block text-[10px] uppercase tracking-[0.2em] text-roseaccent font-semibold mb-1">Тату • Мінімалізм</span>
+                  <h3 class="font-heading font-bold text-base text-ivory">Тонкі лінії та ботаніка</h3>
+                </div>
+                <span class="w-8 h-8 rounded-full border border-white/20 flex items-center justify-center text-ivory/80 group-hover:bg-roseaccent group-hover:border-roseaccent transition-colors text-xs">+</span>
+              </figcaption>
+            </div>
+          </figure>
+
+          <!-- Work 4: Tattoo (Square) -->
+          <figure class="masonry-item portfolio-card group relative rounded-2xl overflow-hidden bg-graphite border border-white/10 hover:border-roseaccent/60 cursor-pointer" data-category="tattoo" data-title="Олдскул кинджал і троянда" data-style="Old School / Black">
+            <div class="aspect-square relative overflow-hidden bg-obsidian">
+              <svg viewBox="0 0 360 360" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" role="img" aria-label="Чорно-біле тату олдскул кинджал і троянда">
+                <rect width="360" height="360" fill="#0F0F12" />
+                <!-- Dagger -->
+                <path d="M180 45 L196 205 L180 220 L164 205 Z" fill="#E4E4E7" />
+                <path d="M180 45 L196 205 L180 220 Z" fill="#52525B" />
+                <path d="M138 220 L222 220 L214 232 L146 232 Z" fill="#FAFAFA" />
+                <rect x="172" y="232" width="16" height="58" rx="4" fill="#27272A" stroke="#FAFAFA" stroke-width="1.5" />
+                <circle cx="180" cy="300" r="10" fill="#E11D48" />
+                <!-- Rose petals outline -->
+                <circle cx="180" cy="165" r="46" fill="#09090B" fill-opacity="0.78" stroke="#FAFAFA" stroke-width="2.2" />
+                <path d="M155 165 C155 140 205 140 205 165 C205 190 155 190 155 165 Z" fill="none" stroke="#FAFAFA" stroke-width="2" />
+                <path d="M168 165 C168 153 192 153 192 165" fill="none" stroke="#E11D48" stroke-width="2" />
+              </svg>
+              <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/20 to-transparent opacity-80"></div>
+              <figcaption class="absolute bottom-0 inset-x-0 p-5 flex items-end justify-between gap-2">
+                <div>
+                  <span class="inline-block text-[10px] uppercase tracking-[0.2em] text-roseaccent font-semibold mb-1">Тату • Олдскул</span>
+                  <h3 class="font-heading font-bold text-base text-ivory">Кинджал та троянда</h3>
+                </div>
+                <span class="w-8 h-8 rounded-full border border-white/20 flex items-center justify-center text-ivory/80 group-hover:bg-roseaccent group-hover:border-roseaccent transition-colors text-xs">+</span>
+              </figcaption>
+            </div>
+          </figure>
+
+          <!-- Work 5: Piercing (Portrait) -->
+          <figure class="masonry-item portfolio-card group relative rounded-2xl overflow-hidden bg-graphite border border-white/10 hover:border-roseaccent/60 cursor-pointer" data-category="piercing" data-title="Септум та Нострил" data-style="Імплантаційний титан">
+            <div class="aspect-[3/4] relative overflow-hidden bg-obsidian">
+              <svg viewBox="0 0 360 480" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" role="img" aria-label="Пірсинг септум та крило носа">
+                <rect width="360" height="480" fill="#111114" />
+                <circle cx="180" cy="240" r="140" fill="none" stroke="#FAFAFA" stroke-opacity="0.08" />
+                <!-- Minimalist profile contour -->
+                <path d="M145 100 C150 155 148 185 122 232 C110 252 125 268 152 268 C162 268 168 278 162 290 C155 304 170 315 156 335 C150 345 156 375 180 395" fill="none" stroke="#E4E4E7" stroke-width="2" stroke-linecap="round" />
+                <!-- Septum clicker -->
+                <circle cx="144" cy="276" r="14" fill="none" stroke="#FAFAFA" stroke-width="2.5" />
+                <circle cx="144" cy="290" r="3" fill="#E11D48" />
+                <!-- Nostril crystal -->
+                <circle cx="164" cy="248" r="4" fill="#FAFAFA" />
+                <circle cx="164" cy="248" r="10" fill="none" stroke="#E11D48" stroke-opacity="0.6" stroke-width="1" />
+              </svg>
+              <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/20 to-transparent opacity-80"></div>
+              <figcaption class="absolute bottom-0 inset-x-0 p-5 flex items-end justify-between gap-2">
+                <div>
+                  <span class="inline-block text-[10px] uppercase tracking-[0.2em] text-roseaccent font-semibold mb-1">Пірсинг • Обличчя</span>
+                  <h3 class="font-heading font-bold text-base text-ivory">Септум &amp; Нострил</h3>
+                </div>
+                <span class="w-8 h-8 rounded-full border border-white/20 flex items-center justify-center text-ivory/80 group-hover:bg-roseaccent group-hover:border-roseaccent transition-colors text-xs">+</span>
+              </figcaption>
+            </div>
+          </figure>
+
+          <!-- Work 6: Tattoo (Square) -->
+          <figure class="masonry-item portfolio-card group relative rounded-2xl overflow-hidden bg-graphite border border-white/10 hover:border-roseaccent/60 cursor-pointer" data-category="tattoo" data-title="Реалізм / Погляд" data-style="Black &amp; Grey Realism">
+            <div class="aspect-square relative overflow-hidden bg-obsidian">
+              <svg viewBox="0 0 360 360" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" role="img" aria-label="Тату в стилі чорно-білий реалізм">
+                <rect width="360" height="360" fill="#0E0E11" />
+                <path d="M55 180 Q180 95 305 180 Q180 265 55 180 Z" fill="#18181B" stroke="#FAFAFA" stroke-width="2" />
+                <circle cx="180" cy="180" r="48" fill="#27272A" stroke="#A1A1AA" stroke-width="1.5" />
+                <circle cx="180" cy="180" r="22" fill="#09090B" />
+                <circle cx="195" cy="166" r="7" fill="#FAFAFA" />
+                <circle cx="166" cy="193" r="3" fill="#E11D48" />
+                <path d="M70 142 Q180 82 290 142" fill="none" stroke="#52525B" stroke-width="1.5" />
+              </svg>
+              <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/20 to-transparent opacity-80"></div>
+              <figcaption class="absolute bottom-0 inset-x-0 p-5 flex items-end justify-between gap-2">
+                <div>
+                  <span class="inline-block text-[10px] uppercase tracking-[0.2em] text-roseaccent font-semibold mb-1">Тату • Реалізм</span>
+                  <h3 class="font-heading font-bold text-base text-ivory">Чорно-білий реалізм</h3>
+                </div>
+                <span class="w-8 h-8 rounded-full border border-white/20 flex items-center justify-center text-ivory/80 group-hover:bg-roseaccent group-hover:border-roseaccent transition-colors text-xs">+</span>
+              </figcaption>
+            </div>
+          </figure>
+
+          <!-- Work 7: Piercing (Medium Portrait) -->
+          <figure class="masonry-item portfolio-card group relative rounded-2xl overflow-hidden bg-graphite border border-white/10 hover:border-roseaccent/60 cursor-pointer" data-category="piercing" data-title="Індастріал та Трагус" data-style="Анодований титан">
+            <div class="aspect-[4/5] relative overflow-hidden bg-obsidian">
+              <svg viewBox="0 0 360 450" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" role="img" aria-label="Пірсинг індастріал штанга та трагус">
+                <rect width="360" height="450" fill="#101013" />
+                <path d="M135 125 C195 90 265 135 250 225 C242 270 218 285 208 320 C200 345 172 355 152 335" fill="none" stroke="#D4D4D8" stroke-width="2.2" stroke-linecap="round" />
+                <!-- Industrial barbell -->
+                <line x1="128" y1="185" x2="262" y2="140" stroke="#FAFAFA" stroke-width="3.2" stroke-linecap="round" />
+                <circle cx="128" cy="185" r="5" fill="#E11D48" />
+                <circle cx="262" cy="140" r="5" fill="#FAFAFA" />
+                <!-- Tragus labret -->
+                <circle cx="152" cy="245" r="5" fill="#FAFAFA" />
+                <circle cx="152" cy="245" r="11" fill="none" stroke="#FAFAFA" stroke-opacity="0.3" stroke-width="1" />
+              </svg>
+              <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/20 to-transparent opacity-80"></div>
+              <figcaption class="absolute bottom-0 inset-x-0 p-5 flex items-end justify-between gap-2">
+                <div>
+                  <span class="inline-block text-[10px] uppercase tracking-[0.2em] text-roseaccent font-semibold mb-1">Пірсинг • Вухо</span>
+                  <h3 class="font-heading font-bold text-base text-ivory">Індастріал &amp; Трагус</h3>
+                </div>
+                <span class="w-8 h-8 rounded-full border border-white/20 flex items-center justify-center text-ivory/80 group-hover:bg-roseaccent group-hover:border-roseaccent transition-colors text-xs">+</span>
+              </figcaption>
+            </div>
+          </figure>
+
+          <!-- Work 8: Tattoo (Square) -->
+          <figure class="masonry-item portfolio-card group relative rounded-2xl overflow-hidden bg-graphite border border-white/10 hover:border-roseaccent/60 cursor-pointer" data-category="tattoo" data-title="Перекриття (Cover-Up)" data-style="Ornamental &amp; Dark Art">
+            <div class="aspect-[4/3] relative overflow-hidden bg-obsidian">
+              <svg viewBox="0 0 400 300" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" role="img" aria-label="Перекриття старого тату в орнаментальному стилі">
+                <rect width="400" height="300" fill="#121215" />
+                <path d="M40 150 C110 70 290 70 360 150 C290 230 110 230 40 150 Z" fill="none" stroke="#FAFAFA" stroke-width="1.5" />
+                <path d="M90 150 C140 105 260 105 310 150 C260 195 140 195 90 150 Z" fill="#18181B" stroke="#A1A1AA" stroke-width="1.2" />
+                <path d="M200 45 L218 150 L200 255 L182 150 Z" fill="#FAFAFA" fill-opacity="0.9" />
+                <circle cx="200" cy="150" r="8" fill="#E11D48" />
+              </svg>
+              <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/20 to-transparent opacity-80"></div>
+              <figcaption class="absolute bottom-0 inset-x-0 p-5 flex items-end justify-between gap-2">
+                <div>
+                  <span class="inline-block text-[10px] uppercase tracking-[0.2em] text-roseaccent font-semibold mb-1">Тату • Cover-Up</span>
+                  <h3 class="font-heading font-bold text-base text-ivory">Орнаментальне перекриття</h3>
+                </div>
+                <span class="w-8 h-8 rounded-full border border-white/20 flex items-center justify-center text-ivory/80 group-hover:bg-roseaccent group-hover:border-roseaccent transition-colors text-xs">+</span>
+              </figcaption>
+            </div>
+          </figure>
+        </div>
+
+        <!-- Instagram CTA Banner below gallery -->
+        <div class="mt-12 rounded-3xl bg-gradient-to-r from-graphite via-obsidian to-graphite border border-white/10 p-7 sm:p-10 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+          <div class="flex items-start sm:items-center gap-4">
+            <div class="w-12 h-12 rounded-2xl bg-roseaccent/15 border border-roseaccent/40 flex items-center justify-center text-roseaccent shrink-0">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+              </svg>
+            </div>
+            <p class="text-base sm:text-lg text-ivory font-medium leading-snug">
+              Більше свіжих робіт, вільних ескізів та процесів сеансів — у моєму Instagram
+              <a href="https://www.instagram.com/kristya.tatushechka" target="_blank" rel="noopener noreferrer" class="text-roseaccent hover:underline font-bold ml-1">
+                @kristya.tatushechka
+              </a>
+            </p>
+          </div>
+
+          <a
+            href="https://www.instagram.com/kristya.tatushechka"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="shrink-0 inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full bg-ivory text-obsidian font-heading font-bold text-xs uppercase tracking-wider hover:bg-roseaccent hover:text-white transition-all duration-300"
+          >
+            <span>Перейти в Instagram</span>
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SAFETY, STERILITY & PROCESS SECTION ================= -->
+    <section id="safety" class="py-20 sm:py-28 relative">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Section Header -->
+        <div class="max-w-2xl mb-14">
+          <span class="text-xs uppercase tracking-[0.25em] text-roseaccent font-semibold">Твоя безпека — пріоритет</span>
+          <h2 class="font-heading font-black text-3xl sm:text-5xl text-ivory mt-2 tracking-tight">
+            Стерильність та етапи запису
+          </h2>
+        </div>
+
+        <!-- 4 Sterility & Trust Pillars -->
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-16">
+          <div class="rounded-2xl bg-graphite border border-white/10 p-6 hover:border-white/25 transition-colors">
+            <div class="w-10 h-10 rounded-xl bg-obsidian border border-white/10 flex items-center justify-center text-roseaccent mb-5">
+              <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+              </svg>
+            </div>
+            <h3 class="font-heading font-bold text-lg text-ivory mb-2">100% стерильність</h3>
+            <p class="text-sm text-silver leading-relaxed">
+              Виключно одноразові розхідники, індивідуальні модулі та багатоетапна стерилізація в медичному автоклаві.
+            </p>
+          </div>
+
+          <div class="rounded-2xl bg-graphite border border-white/10 p-6 hover:border-white/25 transition-colors">
+            <div class="w-10 h-10 rounded-xl bg-obsidian border border-white/10 flex items-center justify-center text-roseaccent mb-5">
+              <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
+              </svg>
+            </div>
+            <h3 class="font-heading font-bold text-lg text-ivory mb-2">Сертифіковані матеріали</h3>
+            <p class="text-sm text-silver leading-relaxed">
+              Якісні безпечні пігменти для тату та гіпоалергенні титанові прикраси для швидкого і чистого загоєння.
+            </p>
+          </div>
+
+          <div class="rounded-2xl bg-graphite border border-white/10 p-6 hover:border-white/25 transition-colors">
+            <div class="w-10 h-10 rounded-xl bg-obsidian border border-white/10 flex items-center justify-center text-roseaccent mb-5">
+              <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+              </svg>
+            </div>
+            <h3 class="font-heading font-bold text-lg text-ivory mb-2">Безкоштовна консультація</h3>
+            <p class="text-sm text-silver leading-relaxed">
+              Допоможу визначитися з ідеєю, місцем нанесення, розміром тату або типом проколу ще до візиту в студію.
+            </p>
+          </div>
+
+          <div class="rounded-2xl bg-graphite border border-white/10 p-6 hover:border-white/25 transition-colors">
+            <div class="w-10 h-10 rounded-xl bg-obsidian border border-white/10 flex items-center justify-center text-roseaccent mb-5">
+              <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+              </svg>
+            </div>
+            <h3 class="font-heading font-bold text-lg text-ivory mb-2">Турбота після сеансу</h3>
+            <p class="text-sm text-silver leading-relaxed">
+              Загоююча плівка, детальна пам'ятка по догляду та постійний зворотний зв'язок до моменту повного відновлення.
+            </p>
+          </div>
+        </div>
+
+        <!-- Step-by-step Booking Flow -->
+        <div class="rounded-3xl bg-graphite/70 border border-white/10 p-7 sm:p-10">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8 pb-6 border-b border-white/10">
+            <div>
+              <h3 class="font-heading font-extrabold text-xl sm:text-2xl text-ivory">Як проходить запис та сеанс</h3>
+              <p class="text-sm text-silver mt-1">4 прості кроки від ідеї до результату</p>
+            </div>
+            <button
+              type="button"
+              data-open-booking="Консультація"
+              class="self-start sm:self-auto text-xs font-heading font-bold uppercase tracking-wider text-roseaccent hover:text-ivory transition-colors"
+            >
+              Розпочати з 1-го кроку →
+            </button>
+          </div>
+
+          <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div class="relative flex flex-col">
+              <div class="flex items-center gap-3 mb-3">
+                <span class="w-8 h-8 rounded-full bg-roseaccent text-white font-display font-bold text-sm flex items-center justify-center shrink-0">1</span>
+                <div class="hidden lg:block h-[1px] flex-1 bg-white/15"></div>
+              </div>
+              <h4 class="font-heading font-bold text-base text-ivory mb-1.5">Ідея та консультація</h4>
+              <p class="text-sm text-silver leading-relaxed">Напиши в Direct або зателефонуй — обговоримо побажання та зручний час.</p>
+            </div>
+
+            <div class="relative flex flex-col">
+              <div class="flex items-center gap-3 mb-3">
+                <span class="w-8 h-8 rounded-full bg-obsidian border border-white/25 text-ivory font-display font-bold text-sm flex items-center justify-center shrink-0">2</span>
+                <div class="hidden lg:block h-[1px] flex-1 bg-white/15"></div>
+              </div>
+              <h4 class="font-heading font-bold text-base text-ivory mb-1.5">Підбір ескізу / прикраси</h4>
+              <p class="text-sm text-silver leading-relaxed">Узгоджуємо індивідуальний макет тату або обираємо ідеальну титанову прикрасу.</p>
+            </div>
+
+            <div class="relative flex flex-col">
+              <div class="flex items-center gap-3 mb-3">
+                <span class="w-8 h-8 rounded-full bg-obsidian border border-white/25 text-ivory font-display font-bold text-sm flex items-center justify-center shrink-0">3</span>
+                <div class="hidden lg:block h-[1px] flex-1 bg-white/15"></div>
+              </div>
+              <h4 class="font-heading font-bold text-base text-ivory mb-1.5">Сеанс у студії</h4>
+              <p class="text-sm text-silver leading-relaxed">Комфортний та стерильний сеанс у ТЦ «Проспект» (3-й поверх, студія 343).</p>
+            </div>
+
+            <div class="relative flex flex-col">
+              <div class="flex items-center gap-3 mb-3">
+                <span class="w-8 h-8 rounded-full bg-obsidian border border-white/25 text-ivory font-display font-bold text-sm flex items-center justify-center shrink-0">4</span>
+              </div>
+              <h4 class="font-heading font-bold text-base text-ivory mb-1.5">Рекомендації по догляду</h4>
+              <p class="text-sm text-silver leading-relaxed">Отримуєш чіткі інструкції з догляду та супровід майстра до повного загоєння.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CONTACTS & LOCATION SECTION ================= -->
+    <section id="contacts" class="py-20 sm:py-28 bg-graphite/30 border-t border-white/10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="mb-14">
+          <span class="text-xs uppercase tracking-[0.25em] text-roseaccent font-semibold">Чекаю у студії</span>
+          <h2 class="font-heading font-black text-3xl sm:text-5xl text-ivory mt-2 tracking-tight">
+            Контакти та локація
+          </h2>
+        </div>
+
+        <div class="grid lg:grid-cols-12 gap-8 items-stretch">
+          <!-- Left Column: Contact Info + Dark Interactive Map Widget -->
+          <div class="lg:col-span-7 flex flex-col gap-6">
+            <!-- Info Cards -->
+            <div class="grid sm:grid-cols-2 gap-5">
+              <!-- Address Card -->
+              <div class="rounded-2xl bg-graphite border border-white/10 p-6 flex flex-col justify-between">
+                <div>
+                  <div class="text-xs uppercase tracking-[0.2em] text-silver mb-2">Адреса студії</div>
+                  <p class="font-heading font-bold text-lg text-ivory leading-snug">
+                    м. Чернівці,<br />ТЦ «Проспект», 3-й поверх,<br />студія 343
+                  </p>
+                </div>
+                <a
+                  href="https://maps.app.goo.gl/VNn35sYxgWC9C1pQ9"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="mt-5 inline-flex items-center gap-2 text-xs font-heading font-bold uppercase tracking-wider text-roseaccent hover:text-ivory transition-colors"
+                >
+                  <span>Відкрити в Google Картах</span>
+                  <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                  </svg>
+                </a>
+              </div>
+
+              <!-- Phones & Instagram Card -->
+              <div class="rounded-2xl bg-graphite border border-white/10 p-6 flex flex-col justify-between">
+                <div>
+                  <div class="text-xs uppercase tracking-[0.2em] text-silver mb-2">Телефони та Direct</div>
+                  <div class="space-y-2">
+                    <a href="tel:+380506856190" class="block font-heading font-bold text-lg text-ivory hover:text-roseaccent transition-colors">
+                      +38 (050) 685 61 90
+                    </a>
+                    <a href="tel:+380680867720" class="block font-heading font-bold text-lg text-ivory hover:text-roseaccent transition-colors">
+                      +38 (068) 086 77 20
+                    </a>
+                  </div>
+                </div>
+                <a
+                  href="https://www.instagram.com/kristya.tatushechka"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="mt-5 inline-flex items-center gap-2 text-sm text-silver hover:text-ivory transition-colors"
+                >
+                  <svg class="w-4 h-4 text-roseaccent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                  </svg>
+                  <span>@kristya.tatushechka</span>
+                </a>
+              </div>
+            </div>
+
+            <!-- Interactive Dark-Mode Stylized Map Widget -->
+            <div class="relative flex-1 min-h-[300px] rounded-3xl bg-obsidian border border-white/10 overflow-hidden group">
+              <!-- Dark vector street grid of Chernivtsi / Prospekt area -->
+              <svg id="dark-map-svg" viewBox="0 0 700 360" class="w-full h-full object-cover transition-transform duration-500" role="img" aria-label="Стилізована темна карта локації студії у ТЦ Проспект, Чернівці">
+                <rect width="700" height="360" fill="#0B0B0E" />
+                <!-- City blocks -->
+                <g fill="#141418" stroke="#1E1E24" stroke-width="1">
+                  <rect x="40" y="30" width="130" height="85" rx="6" />
+                  <rect x="195" y="25" width="160" height="90" rx="6" />
+                  <rect x="380" y="30" width="140" height="85" rx="6" />
+                  <rect x="545" y="30" width="115" height="95" rx="6" />
+                  <rect x="40" y="145" width="110" height="100" rx="6" />
+                  <rect x="180" y="140" width="175" height="95" rx="6" />
+                  <rect x="385" y="145" width="135" height="100" rx="6" />
+                  <rect x="545" y="150" width="115" height="90" rx="6" />
+                  <rect x="55" y="265" width="145" height="75" rx="6" />
+                  <rect x="225" y="260" width="145" height="75" rx="6" />
+                  <rect x="395" y="265" width="250" height="75" rx="6" />
+                </g>
+
+                <!-- Highlighted ТЦ «Проспект» building footprint -->
+                <rect x="255" y="146" width="94" height="62" rx="8" fill="#1F1F26" stroke="#E11D48" stroke-opacity="0.7" stroke-width="1.5" />
+
+                <!-- Major Streets -->
+                <g stroke="#27272A" stroke-linecap="round">
+                  <path d="M 0 130 L 700 130" stroke-width="8" />
+                  <path d="M 0 250 L 700 250" stroke-width="5" />
+                  <path d="M 165 0 L 165 360" stroke-width="5" />
+                  <path d="M 368 0 L 368 360" stroke-width="7" />
+                  <path d="M 532 0 L 532 360" stroke-width="5" />
+                </g>
+                <!-- Prospekt avenue accent line -->
+                <path d="M 0 130 L 700 130" stroke="#3F3F46" stroke-width="2" stroke-dasharray="10 8" />
+
+                <!-- Street labels -->
+                <text x="48" y="124" fill="#71717A" font-family="Inter, sans-serif" font-size="10" letter-spacing="2">ПРОСПЕКТ НЕЗАЛЕЖНОСТІ</text>
+                <text x="378" y="88" fill="#52525B" font-family="Inter, sans-serif" font-size="9" letter-spacing="1.5" transform="rotate(90 378 88)">ЧЕРНІВЦІ</text>
+              </svg>
+
+              <!-- Interactive Center Pin -->
+              <div class="absolute top-[47%] left-[43%] -translate-x-1/2 -translate-y-1/2 flex flex-col items-center">
+                <div class="relative flex items-center justify-center">
+                  <span class="absolute w-10 h-10 rounded-full bg-roseaccent/40 map-pulse"></span>
+                  <span class="relative w-5 h-5 rounded-full bg-roseaccent border-2 border-ivory shadow-crimson-glow"></span>
+                </div>
+                <div class="mt-2 px-3 py-1.5 rounded-xl bg-obsidian/95 border border-white/15 backdrop-blur-md text-center shadow-xl">
+                  <div class="text-xs font-heading font-bold text-ivory whitespace-nowrap">ТЦ «Проспект»</div>
+                  <div class="text-[10px] text-silver whitespace-nowrap">3-й поверх • Студія 343</div>
+                </div>
+              </div>
+
+              <!-- Map Overlay Controls -->
+              <div class="absolute bottom-4 left-4 right-4 flex flex-wrap items-center justify-between gap-3">
+                <div class="inline-flex items-center gap-1.5 rounded-full bg-obsidian/90 border border-white/15 px-3 py-1.5 text-[11px] text-silver backdrop-blur-md">
+                  <button type="button" id="map-zoom-in" class="w-6 h-6 rounded-full hover:bg-graphite text-ivory font-bold" aria-label="Наблизити карту">+</button>
+                  <button type="button" id="map-zoom-out" class="w-6 h-6 rounded-full hover:bg-graphite text-ivory font-bold" aria-label="Віддалити карту">−</button>
+                  <span class="pl-1 border-l border-white/10">Чернівці</span>
+                </div>
+
+                <a
+                  href="https://maps.app.goo.gl/VNn35sYxgWC9C1pQ9"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-ivory text-obsidian font-heading font-bold text-xs uppercase tracking-wider hover:bg-roseaccent hover:text-white transition-colors shadow-lg"
+                >
+                  <span>Відкрити в Google Картах</span>
+                  <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Quick Booking Form -->
+          <div class="lg:col-span-5 rounded-3xl bg-graphite border border-white/10 p-7 sm:p-9 flex flex-col justify-between">
+            <div>
+              <span class="text-xs uppercase tracking-[0.2em] text-roseaccent font-semibold">Онлайн-заявка</span>
+              <h3 class="font-heading font-extrabold text-2xl sm:text-3xl text-ivory mt-1.5 mb-2">
+                Швидкий запис
+              </h3>
+              <p class="text-sm text-silver mb-7">
+                Залиш свої контакти, і я зв'яжуся з тобою найближчим часом для узгодження деталей та часу сеансу.
+              </p>
+
+              <form id="inline-booking-form" class="space-y-4">
+                <div>
+                  <label for="inline-name" class="block text-xs uppercase tracking-wider text-silver mb-2">Твоє ім'я</label>
+                  <input
+                    id="inline-name"
+                    name="name"
+                    type="text"
+                    required
+                    placeholder="Наприклад, Олена"
+                    class="w-full px-4 py-3.5 rounded-xl bg-obsidian border border-white/15 text-ivory placeholder-silver/50 text-sm focus:outline-none focus:border-roseaccent transition-colors"
+                  />
+                </div>
+
+                <div>
+                  <label for="inline-contact" class="block text-xs uppercase tracking-wider text-silver mb-2">Телефон або нік в Telegram / Instagram</label>
+                  <input
+                    id="inline-contact"
+                    name="contact"
+                    type="text"
+                    required
+                    placeholder="+38 (0__) ___ __ __ або @username"
+                    class="w-full px-4 py-3.5 rounded-xl bg-obsidian border border-white/15 text-ivory placeholder-silver/50 text-sm focus:outline-none focus:border-roseaccent transition-colors"
+                  />
+                </div>
+
+                <div>
+                  <label for="inline-service" class="block text-xs uppercase tracking-wider text-silver mb-2">Обери послугу</label>
+                  <select
+                    id="inline-service"
+                    name="service"
+                    class="w-full px-4 py-3.5 rounded-xl bg-obsidian border border-white/15 text-ivory text-sm focus:outline-none focus:border-roseaccent transition-colors"
+                  >
+                    <option value="Тату">Тату</option>
+                    <option value="Пірсинг">Пірсинг</option>
+                    <option value="Консультація">Консультація</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label for="inline-note" class="block text-xs uppercase tracking-wider text-silver mb-2">Коментар або ідея (необов'язково)</label>
+                  <textarea
+                    id="inline-note"
+                    name="note"
+                    rows="3"
+                    placeholder="Орієнтовний розмір, місце нанесення або вид проколу..."
+                    class="w-full px-4 py-3 rounded-xl bg-obsidian border border-white/15 text-ivory placeholder-silver/50 text-sm focus:outline-none focus:border-roseaccent transition-colors resize-none"
+                  ></textarea>
+                </div>
+
+                <button
+                  type="submit"
+                  class="w-full py-4 rounded-full bg-gradient-to-r from-crimson to-roseaccent text-white font-heading font-bold text-xs sm:text-sm uppercase tracking-wider shadow-crimson-glow hover:opacity-95 transition-opacity mt-2"
+                >
+                  Надіслати заявку
+                </button>
+              </form>
+
+              <!-- Form success feedback -->
+              <div id="inline-form-success" class="hidden mt-6 rounded-2xl bg-obsidian border border-roseaccent/40 p-5 text-center space-y-2">
+                <div class="w-10 h-10 mx-auto rounded-full bg-roseaccent/20 text-roseaccent flex items-center justify-center">
+                  <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                  </svg>
+                </div>
+                <h4 class="font-heading font-bold text-base text-ivory">Заявку прийнято!</h4>
+                <p id="inline-success-text" class="text-xs text-silver leading-relaxed"></p>
+                <div class="pt-2 flex flex-wrap justify-center gap-2">
+                  <a href="https://www.instagram.com/kristya.tatushechka" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-full bg-graphite border border-white/15 text-xs text-ivory hover:border-roseaccent transition-colors">
+                    Написати в Instagram
+                  </a>
+                  <button type="button" id="inline-reset-btn" class="px-4 py-2 rounded-full text-xs text-silver hover:text-ivory">
+                    Нова заявка
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="border-t border-white/10 bg-obsidian py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
+        <div>
+          <a href="#hero" class="inline-flex items-baseline gap-1.5">
+            <span class="font-script text-3xl text-ivory">kristya</span>
+            <span class="font-heading text-xs font-bold tracking-[0.18em] uppercase text-silver">.tatushechka</span>
+          </a>
+          <p class="text-xs sm:text-sm text-silver mt-2">
+            м. Чернівці, ТЦ «Проспект», 3-й поверх, студія 343
+          </p>
+        </div>
+
+        <div class="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-8 text-sm">
+          <a href="tel:+380506856190" class="text-silver hover:text-ivory transition-colors">+38 (050) 685 61 90</a>
+          <a href="tel:+380680867720" class="text-silver hover:text-ivory transition-colors">+38 (068) 086 77 20</a>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <a
+            href="https://www.instagram.com/kristya.tatushechka"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Instagram"
+            class="px-4 py-2 rounded-full border border-white/15 bg-graphite text-xs font-heading font-semibold text-ivory hover:border-roseaccent transition-colors inline-flex items-center gap-2"
+          >
+            <svg class="w-3.5 h-3.5 text-roseaccent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+            </svg>
+            <span>Instagram</span>
+          </a>
+
+          <a
+            href="https://maps.app.goo.gl/VNn35sYxgWC9C1pQ9"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Google Maps"
+            class="px-4 py-2 rounded-full border border-white/15 bg-graphite text-xs font-heading font-semibold text-ivory hover:border-roseaccent transition-colors inline-flex items-center gap-2"
+          >
+            <span>Google Maps</span>
+          </a>
+
+          <a
+            href="index.html"
+            aria-label="QR-візитка"
+            class="px-4 py-2 rounded-full border border-white/15 bg-graphite text-xs font-heading font-semibold text-ivory hover:border-roseaccent transition-colors inline-flex items-center gap-2"
+          >
+            <span>QR-візитка</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="mt-8 pt-6 border-t border-white/5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-silver/60">
+        <span>© <span id="current-year"></span> kristya.tatushechka. Усі права захищено.</span>
+        <span>Tattoo &amp; Piercing Studio • Chernivtsi</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ================= BOOKING MODAL ================= -->
+  <div
+    id="booking-modal"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-title"
+  >
+    <div id="booking-modal-panel" class="relative w-full max-w-lg rounded-3xl bg-graphite border border-white/15 p-7 sm:p-9 shadow-2xl transform transition-all">
+      <button
+        type="button"
+        id="close-modal-btn"
+        aria-label="Закрити вікно запису"
+        class="absolute top-5 right-5 w-9 h-9 rounded-full bg-obsidian border border-white/15 text-silver hover:text-ivory hover:border-roseaccent flex items-center justify-center transition-colors"
+      >
+        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+      <span class="text-xs uppercase tracking-[0.2em] text-roseaccent font-semibold">kristya.tatushechka</span>
+      <h3 id="modal-title" class="font-heading font-black text-2xl sm:text-3xl text-ivory mt-1 mb-2">
+        Запис на сеанс
+      </h3>
+      <p class="text-sm text-silver mb-6">
+        Вкажи зручний спосіб зв'язку та послугу — я відповім і допоможу підібрати дату та розрахувати вартість.
+      </p>
+
+      <form id="modal-booking-form" class="space-y-4">
+        <div>
+          <label for="modal-name" class="block text-xs uppercase tracking-wider text-silver mb-1.5">Ім'я</label>
+          <input
+            id="modal-name"
+            name="name"
+            type="text"
+            required
+            placeholder="Як до тебе звертатися?"
+            class="w-full px-4 py-3 rounded-xl bg-obsidian border border-white/15 text-ivory placeholder-silver/50 text-sm focus:outline-none focus:border-roseaccent transition-colors"
+          />
+        </div>
+
+        <div>
+          <label for="modal-contact" class="block text-xs uppercase tracking-wider text-silver mb-1.5">Телефон / Telegram або Instagram</label>
+          <input
+            id="modal-contact"
+            name="contact"
+            type="text"
+            required
+            placeholder="+38 (0__) ___ __ __ або @nickname"
+            class="w-full px-4 py-3 rounded-xl bg-obsidian border border-white/15 text-ivory placeholder-silver/50 text-sm focus:outline-none focus:border-roseaccent transition-colors"
+          />
+        </div>
+
+        <div>
+          <label for="modal-service" class="block text-xs uppercase tracking-wider text-silver mb-1.5">Послуга</label>
+          <select
+            id="modal-service"
+            name="service"
+            class="w-full px-4 py-3 rounded-xl bg-obsidian border border-white/15 text-ivory text-sm focus:outline-none focus:border-roseaccent transition-colors"
+          >
+            <option value="Тату">Тату</option>
+            <option value="Пірсинг">Пірсинг</option>
+            <option value="Консультація">Консультація</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="modal-note" class="block text-xs uppercase tracking-wider text-silver mb-1.5">Опис ідеї / проколу</label>
+          <textarea
+            id="modal-note"
+            name="note"
+            rows="2"
+            placeholder="Бажаний стиль, розмір або зона проколу..."
+            class="w-full px-4 py-3 rounded-xl bg-obsidian border border-white/15 text-ivory placeholder-silver/50 text-sm focus:outline-none focus:border-roseaccent transition-colors resize-none"
+          ></textarea>
+        </div>
+
+        <button
+          type="submit"
+          class="w-full py-3.5 rounded-full bg-gradient-to-r from-crimson to-roseaccent text-white font-heading font-bold text-xs uppercase tracking-wider shadow-crimson-glow hover:opacity-95 transition-opacity"
+        >
+          Підтвердити запис
+        </button>
+      </form>
+
+      <!-- Modal Success View -->
+      <div id="modal-success" class="hidden py-6 text-center space-y-3">
+        <div class="w-12 h-12 mx-auto rounded-full bg-roseaccent/20 text-roseaccent flex items-center justify-center">
+          <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+          </svg>
+        </div>
+        <h4 class="font-heading font-bold text-xl text-ivory">Дякую! Заявку надіслано</h4>
+        <p id="modal-success-text" class="text-sm text-silver leading-relaxed"></p>
+        <div class="pt-3 flex flex-wrap justify-center gap-3">
+          <a
+            href="https://www.instagram.com/kristya.tatushechka"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="px-5 py-2.5 rounded-full bg-ivory text-obsidian font-heading font-bold text-xs uppercase tracking-wider hover:bg-roseaccent hover:text-white transition-colors"
+          >
+            Написати в Direct
+          </a>
+          <button type="button" id="modal-done-btn" class="px-5 py-2.5 rounded-full border border-white/20 text-xs font-heading font-bold uppercase tracking-wider text-silver hover:text-ivory">
+            Закрити
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= LIGHTBOX MODAL FOR PORTFOLIO ================= -->
+  <div
+    id="lightbox-modal"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/90 backdrop-blur-md"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="lightbox-title"
+  >
+    <div class="relative max-w-md w-full rounded-3xl bg-graphite border border-white/15 overflow-hidden shadow-2xl">
+      <button
+        type="button"
+        id="close-lightbox-btn"
+        aria-label="Закрити перегляд роботи"
+        class="absolute top-4 right-4 z-20 w-9 h-9 rounded-full bg-obsidian/80 border border-white/20 text-ivory hover:border-roseaccent flex items-center justify-center"
+      >
+        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+      <div id="lightbox-artwork" class="w-full bg-obsidian"></div>
+      <div class="p-6 flex items-center justify-between gap-4">
+        <div>
+          <span id="lightbox-style" class="text-[11px] uppercase tracking-[0.2em] text-roseaccent font-semibold"></span>
+          <h4 id="lightbox-title" class="font-heading font-bold text-lg text-ivory mt-0.5"></h4>
+        </div>
+        <button
+          type="button"
+          id="lightbox-book-btn"
+          class="shrink-0 px-4 py-2.5 rounded-full bg-roseaccent text-white font-heading font-bold text-xs uppercase tracking-wider hover:opacity-90"
+        >
+          Записатися
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= VANILLA JS INTERACTIVITY ================= -->
+  <script>
+    (function () {
+      'use strict';
+
+      // Set current year in footer
+      const yearEl = document.getElementById('current-year');
+      if (yearEl) {
+        yearEl.textContent = new Date().getFullYear();
+      }
+
+      // 1. Sticky Header backdrop on scroll
+      const header = document.getElementById('site-header');
+      const onScroll = () => {
+        if (window.scrollY > 24) {
+          header.classList.add('header-scrolled');
+        } else {
+          header.classList.remove('header-scrolled');
+        }
+      };
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+
+      // 2. Mobile Menu Toggle
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const iconOpen = document.getElementById('menu-icon-open');
+      const iconClose = document.getElementById('menu-icon-close');
+
+      const toggleMobileMenu = (forceClose = false) => {
+        const isOpen = !mobileMenu.classList.contains('hidden');
+        const nextOpen = forceClose ? false : !isOpen;
+        mobileMenu.classList.toggle('hidden', !nextOpen);
+        iconOpen.classList.toggle('hidden', nextOpen);
+        iconClose.classList.toggle('hidden', !nextOpen);
+        mobileMenuBtn.setAttribute('aria-expanded', String(nextOpen));
+      };
+
+      mobileMenuBtn.addEventListener('click', () => toggleMobileMenu());
+      document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+        link.addEventListener('click', () => toggleMobileMenu(true));
+      });
+
+      // 3. Portfolio Filtering
+      const filterButtons = document.querySelectorAll('.filter-btn');
+      const portfolioCards = document.querySelectorAll('.portfolio-card');
+
+      filterButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const targetFilter = btn.getAttribute('data-filter');
+
+          filterButtons.forEach((b) => {
+            b.classList.remove('bg-ivory', 'text-obsidian');
+            b.classList.add('text-silver', 'hover:text-ivory');
+          });
+          btn.classList.add('bg-ivory', 'text-obsidian');
+          btn.classList.remove('text-silver', 'hover:text-ivory');
+
+          portfolioCards.forEach((card) => {
+            const category = card.getAttribute('data-category');
+            const matches = targetFilter === 'all' || category === targetFilter;
+            card.classList.toggle('is-hidden', !matches);
+          });
+        });
+      });
+
+      // 4. Booking Modal Logic
+      const bookingModal = document.getElementById('booking-modal');
+      const closeModalBtn = document.getElementById('close-modal-btn');
+      const modalForm = document.getElementById('modal-booking-form');
+      const modalServiceSelect = document.getElementById('modal-service');
+      const modalSuccess = document.getElementById('modal-success');
+      const modalSuccessText = document.getElementById('modal-success-text');
+      const modalDoneBtn = document.getElementById('modal-done-btn');
+      const modalNameInput = document.getElementById('modal-name');
+
+      const openBookingModal = (defaultService = 'Консультація') => {
+        toggleMobileMenu(true);
+        if (modalServiceSelect) {
+          modalServiceSelect.value = defaultService;
+        }
+        modalForm.classList.remove('hidden');
+        modalSuccess.classList.add('hidden');
+        bookingModal.classList.remove('hidden');
+        bookingModal.classList.add('flex');
+        document.body.style.overflow = 'hidden';
+        setTimeout(() => modalNameInput && modalNameInput.focus(), 50);
+      };
+
+      const closeBookingModal = () => {
+        bookingModal.classList.add('hidden');
+        bookingModal.classList.remove('flex');
+        document.body.style.overflow = '';
+      };
+
+      document.querySelectorAll('[data-open-booking]').forEach((trigger) => {
+        trigger.addEventListener('click', () => {
+          const service = trigger.getAttribute('data-open-booking') || 'Консультація';
+          openBookingModal(service);
+        });
+      });
+
+      closeModalBtn.addEventListener('click', closeBookingModal);
+      modalDoneBtn.addEventListener('click', closeBookingModal);
+      bookingModal.addEventListener('click', (e) => {
+        if (e.target === bookingModal) closeBookingModal();
+      });
+
+      // 5. Lightbox for Portfolio Cards
+      const lightboxModal = document.getElementById('lightbox-modal');
+      const closeLightboxBtn = document.getElementById('close-lightbox-btn');
+      const lightboxArtwork = document.getElementById('lightbox-artwork');
+      const lightboxTitle = document.getElementById('lightbox-title');
+      const lightboxStyle = document.getElementById('lightbox-style');
+      const lightboxBookBtn = document.getElementById('lightbox-book-btn');
+      let activeLightboxService = 'Тату';
+
+      const closeLightbox = () => {
+        lightboxModal.classList.add('hidden');
+        lightboxModal.classList.remove('flex');
+        document.body.style.overflow = '';
+      };
+
+      portfolioCards.forEach((card) => {
+        card.addEventListener('click', () => {
+          const svg = card.querySelector('svg');
+          if (!svg) return;
+          lightboxArtwork.innerHTML = '';
+          const clonedSvg = svg.cloneNode(true);
+          clonedSvg.classList.remove('group-hover:scale-105');
+          clonedSvg.classList.add('w-full', 'max-h-[60vh]');
+          lightboxArtwork.appendChild(clonedSvg);
+
+          lightboxTitle.textContent = card.getAttribute('data-title') || '';
+          lightboxStyle.textContent = card.getAttribute('data-style') || '';
+          activeLightboxService = card.getAttribute('data-category') === 'piercing' ? 'Пірсинг' : 'Тату';
+
+          lightboxModal.classList.remove('hidden');
+          lightboxModal.classList.add('flex');
+          document.body.style.overflow = 'hidden';
+        });
+      });
+
+      closeLightboxBtn.addEventListener('click', closeLightbox);
+      lightboxModal.addEventListener('click', (e) => {
+        if (e.target === lightboxModal) closeLightbox();
+      });
+      lightboxBookBtn.addEventListener('click', () => {
+        closeLightbox();
+        openBookingModal(activeLightboxService);
+      });
+
+      // Escape key closes open modals
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          if (!bookingModal.classList.contains('hidden')) closeBookingModal();
+          if (!lightboxModal.classList.contains('hidden')) closeLightbox();
+        }
+      });
+
+      // 6. Form Submissions (Modal & Inline)
+      modalForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = modalForm.name.value.trim();
+        const service = modalForm.service.value;
+        const contact = modalForm.contact.value.trim();
+        modalSuccessText.textContent = `${name}, твоя заявка на послугу «${service}» збережена. Очікуй повідомлення на ${contact} або напиши напряму в Direct.`;
+        modalForm.classList.add('hidden');
+        modalSuccess.classList.remove('hidden');
+        modalForm.reset();
+      });
+
+      const inlineForm = document.getElementById('inline-booking-form');
+      const inlineSuccess = document.getElementById('inline-form-success');
+      const inlineSuccessText = document.getElementById('inline-success-text');
+      const inlineResetBtn = document.getElementById('inline-reset-btn');
+
+      inlineForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = inlineForm.name.value.trim();
+        const service = inlineForm.service.value;
+        const contact = inlineForm.contact.value.trim();
+        inlineSuccessText.textContent = `${name}, дякуємо за звернення щодо послуги «${service}». Ми зв'яжемося за контактом: ${contact}.`;
+        inlineForm.classList.add('hidden');
+        inlineSuccess.classList.remove('hidden');
+        inlineForm.reset();
+      });
+
+      inlineResetBtn.addEventListener('click', () => {
+        inlineSuccess.classList.add('hidden');
+        inlineForm.classList.remove('hidden');
+      });
+
+      // 7. Interactive Dark Map Zoom
+      const darkMapSvg = document.getElementById('dark-map-svg');
+      const zoomInBtn = document.getElementById('map-zoom-in');
+      const zoomOutBtn = document.getElementById('map-zoom-out');
+      let mapScale = 1;
+
+      const applyMapScale = () => {
+        darkMapSvg.style.transform = `scale(${mapScale})`;
+      };
+
+      zoomInBtn.addEventListener('click', () => {
+        mapScale = Math.min(1.5, +(mapScale + 0.15).toFixed(2));
+        applyMapScale();
+      });
+      zoomOutBtn.addEventListener('click', () => {
+        mapScale = Math.max(1, +(mapScale - 0.15).toFixed(2));
+        applyMapScale();
+      });
+    })();
+  </script>
+</body>
+</html>
